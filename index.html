@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Ngày 8/3 Tặng Bà</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fff5f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            color: #4a4a4a;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 80%;
+            z-index: 1;
+            border: 2px solid #ffccd5;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .flower {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .footer-wish {
+            font-style: italic;
+            color: #ff4d6d;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        /* Hiệu ứng hoa rơi */
+        .snowflake {
+            position: fixed;
+            top: -10%;
+            z-index: 0;
+            user-select: none;
+            cursor: default;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); }
+            100% { top: 110%; transform: translateX(100px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="leaf-container"></div>
+
+    <div class="container">
+        <div class="flower">🌸🌹🌺</div>
+        <h1>Chúc Mừng Ngày Quốc Tế Phụ Nữ 8/3</h1>
+        <p>Kính chúc Bà yêu quý của con!</p>
+        <p>Nhân ngày 8/3, con kính chúc Bà luôn mạnh khỏe, vui vẻ và sống thật lâu bên con cháu. Cảm ơn Bà đã luôn yêu thương và che chở cho cả gia đình mình.</p>
+        <div class="footer-wish">Cháu của Bà kính tặng ❤️</div>
+    </div>
+
+    <script>
+        // Tạo hiệu ứng hoa rơi đơn giản
+        function createLeaf() {
+            const flowers = ['🌸', '🌺', '🌹', '🌼', '🌷'];
+            const leaf = document.createElement('div');
+            leaf.className = 'snowflake';
+            leaf.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            leaf.style.left = Math.random() * 100 + 'vw';
+            leaf.style.animationDuration = Math.random() * 3 + 2 + 's'; // Từ 2-5 giây
+            leaf.style.opacity = Math.random();
+            leaf.style.fontSize = Math.random() * 10 + 20 + 'px';
+            
+            document.getElementById('leaf-container').appendChild(leaf);
+
+            setTimeout(() => {
+                leaf.remove();
+            }, 5000);
+        }
+
+        setInterval(createLeaf, 300);
+    </script>
+</body>
+</html>
